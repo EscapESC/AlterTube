@@ -14,6 +14,9 @@ async function loadPage(filePath){
 
   doc.querySelectorAll("script").forEach(oldScript => {
       const newScript = document.createElement("script");
+      for (const attr of oldScript.attributes) {
+          newScript.setAttribute(attr.name, attr.value);
+      }
       newScript.textContent = oldScript.textContent;
       document.body.appendChild(newScript);
   });
